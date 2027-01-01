@@ -1,0 +1,58 @@
+  DQGovernance
+    ✔ runs the full NDMO workflow: register, assess, issue, resolve, approve, verify (83ms)
+    Access control (roles)
+      ✔ only a Data Quality Analyst can submit an assessment (53ms)
+      ✔ only a Business Data Executive can register a dataset
+      ✔ only a Business Data Steward can resolve an issue
+    R1 - separation of duties and audit independence
+      ✔ the assessor cannot approve their own assessment
+      ✔ the Compliance Officer cannot approve, even if given an approver role
+      ✔ the Compliance Officer can still verify any report
+    R2 - issues must be resolved before approval
+      ✔ an assessment with an open issue cannot be approved
+    R3 - approval by both the Executive and the Steward
+      ✔ the same account cannot approve twice using two roles
+      ✔ two executives cannot replace the steward's approval
+      ✔ the analyst role cannot be used to approve
+    R4 - append-only records
+      ✔ exposes no function that updates or deletes a record
+    Verification (tamper detection)
+      ✔ detects a modified report: a different hash does not match
+      ✔ detects a modified dataset
+
+
+  14 passing (486ms)
+
+
+14 passing (14 mocha)
+
+╔══════════════════════════════════════════════════════════════════════════╗
+║                           Gas Usage Statistics                           ║
+╚══════════════════════════════════════════════════════════════════════════╝
+╔══════════════════════════════════════════════════════════════════════════╗
+║ contracts/DQGovernance.sol:DQGovernance                                  ║
+╟───────────────────┬─────────┬─────────┬─────────┬─────────┬──────────────╢
+║ Function name     │ Min     │ Average │ Median  │ Max     │ #calls       ║
+╟───────────────────┼─────────┼─────────┼─────────┼─────────┼──────────────╢
+║ ANALYST_ROLE      │ 21411   │ 21411   │ 21411   │ 21411   │ 14           ║
+║ approveAssessment │ 62508   │ 67127   │ 62508   │ 80985   │ 4            ║
+║ assessments       │ 34426   │ 34426   │ 34426   │ 34426   │ 2            ║
+║ COMPLIANCE_ROLE   │ 21457   │ 21457   │ 21457   │ 21457   │ 14           ║
+║ EXECUTIVE_ROLE    │ 21522   │ 21522   │ 21522   │ 21522   │ 14           ║
+║ grantRole         │ 52074   │ 52083   │ 52086   │ 52086   │ 61           ║
+║ raiseIssue        │ 111977  │ 111977  │ 111977  │ 111977  │ 3            ║
+║ registerDataset   │ 72654   │ 72654   │ 72654   │ 72654   │ 12           ║
+║ resolveIssue      │ 89335   │ 89335   │ 89335   │ 89335   │ 1            ║
+║ STEWARD_ROLE      │ 21478   │ 21478   │ 21478   │ 21478   │ 14           ║
+║ submitAssessment  │ 123642  │ 123642  │ 123642  │ 123642  │ 11           ║
+║ verifyDataset     │ 27427   │ 27427   │ 27427   │ 27427   │ 1            ║
+║ verifyReport      │ 26949   │ 26949   │ 26949   │ 26949   │ 3            ║
+╟───────────────────┼─────────┼─────────┼─────────┼─────────┼──────────────╢
+║ Deployment        │ Min     │ Average │ Median  │ Max     │ #deployments ║
+╟───────────────────┼─────────┼─────────┼─────────┼─────────┼──────────────╢
+║                   │ 2421207 │ 2421207 │ 2421207 │ 2421207 │ 14           ║
+╟───────────────────┼─────────┼─────────┴─────────┴─────────┴──────────────╢
+║ Bytecode size     │ 10861   │                                            ║
+╚═══════════════════╧═════════╧════════════════════════════════════════════╝
+
+

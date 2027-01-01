@@ -1,0 +1,1 @@
+{"assessment_id":0,"description":"uniqueness 98.04% is below the threshold 100%","dimension":"uniqueness","failed_records":40,"metric":0.9804,"ndmo_control":"DQ.2.2","reported_to":["Business Data Steward","Business Data Executive"],"rule":"DQR-02","threshold":1.0}

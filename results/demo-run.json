@@ -1,0 +1,188 @@
+{
+  "assessment_id": 0,
+  "report_hash": "0x12f5a212a8e7b3a8f8c084d2a76a8b7741f8c4f9edf38e24ae9e242ce0449d6c",
+  "tampered_hash": "0xd8319bd292bf57d9488f7f3997016a786cc0ba44c7180e948816264f3eff88ba",
+  "verification": {
+    "original": true,
+    "tampered": false
+  },
+  "transactions": [
+    {
+      "function": "registerDataset",
+      "role": "executive",
+      "gas_used": 71460,
+      "latency_ms": 11.96,
+      "block": 6
+    },
+    {
+      "function": "submitAssessment",
+      "role": "analyst",
+      "gas_used": 122789,
+      "latency_ms": 8.41,
+      "block": 7
+    },
+    {
+      "function": "raiseIssue",
+      "role": "analyst",
+      "gas_used": 110056,
+      "latency_ms": 8.63,
+      "block": 8
+    },
+    {
+      "function": "raiseIssue",
+      "role": "analyst",
+      "gas_used": 92956,
+      "latency_ms": 6.82,
+      "block": 9
+    },
+    {
+      "function": "raiseIssue",
+      "role": "analyst",
+      "gas_used": 92956,
+      "latency_ms": 7.0,
+      "block": 10
+    },
+    {
+      "function": "raiseIssue",
+      "role": "analyst",
+      "gas_used": 92956,
+      "latency_ms": 6.72,
+      "block": 11
+    },
+    {
+      "function": "resolveIssue",
+      "role": "steward",
+      "gas_used": 88296,
+      "latency_ms": 7.61,
+      "block": 12
+    },
+    {
+      "function": "resolveIssue",
+      "role": "steward",
+      "gas_used": 88308,
+      "latency_ms": 6.48,
+      "block": 13
+    },
+    {
+      "function": "resolveIssue",
+      "role": "steward",
+      "gas_used": 88320,
+      "latency_ms": 6.5,
+      "block": 14
+    },
+    {
+      "function": "resolveIssue",
+      "role": "steward",
+      "gas_used": 88320,
+      "latency_ms": 5.97,
+      "block": 15
+    },
+    {
+      "function": "approveAssessment",
+      "role": "executive",
+      "gas_used": 61405,
+      "latency_ms": 7.05,
+      "block": 16
+    },
+    {
+      "function": "approveAssessment",
+      "role": "steward",
+      "gas_used": 79851,
+      "latency_ms": 7.05,
+      "block": 17
+    }
+  ],
+  "audit_trail": [
+    {
+      "block": 6,
+      "log_index": 0,
+      "time": 1798516795,
+      "event": "DatasetRegistered",
+      "actor": "Business Data Executive"
+    },
+    {
+      "block": 7,
+      "log_index": 0,
+      "time": 1798516796,
+      "event": "AssessmentSubmitted",
+      "actor": "Data Quality Analyst"
+    },
+    {
+      "block": 8,
+      "log_index": 0,
+      "time": 1798516797,
+      "event": "IssueRaised",
+      "actor": "Data Quality Analyst"
+    },
+    {
+      "block": 9,
+      "log_index": 0,
+      "time": 1798516798,
+      "event": "IssueRaised",
+      "actor": "Data Quality Analyst"
+    },
+    {
+      "block": 10,
+      "log_index": 0,
+      "time": 1798516799,
+      "event": "IssueRaised",
+      "actor": "Data Quality Analyst"
+    },
+    {
+      "block": 11,
+      "log_index": 0,
+      "time": 1798516800,
+      "event": "IssueRaised",
+      "actor": "Data Quality Analyst"
+    },
+    {
+      "block": 12,
+      "log_index": 0,
+      "time": 1798516801,
+      "event": "IssueResolved",
+      "actor": "Business Data Steward"
+    },
+    {
+      "block": 13,
+      "log_index": 0,
+      "time": 1798516802,
+      "event": "IssueResolved",
+      "actor": "Business Data Steward"
+    },
+    {
+      "block": 14,
+      "log_index": 0,
+      "time": 1798516803,
+      "event": "IssueResolved",
+      "actor": "Business Data Steward"
+    },
+    {
+      "block": 15,
+      "log_index": 0,
+      "time": 1798516804,
+      "event": "IssueResolved",
+      "actor": "Business Data Steward"
+    },
+    {
+      "block": 16,
+      "log_index": 0,
+      "time": 1798516805,
+      "event": "AssessmentApproved",
+      "actor": "Business Data Executive"
+    },
+    {
+      "block": 17,
+      "log_index": 0,
+      "time": 1798516806,
+      "event": "AssessmentApproved",
+      "actor": "Business Data Steward"
+    },
+    {
+      "block": 17,
+      "log_index": 1,
+      "time": 1798516806,
+      "event": "AssessmentFinalized",
+      "actor": "Contract (both approvals recorded)"
+    }
+  ]
+}

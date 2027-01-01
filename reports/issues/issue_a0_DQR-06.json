@@ -1,0 +1,1 @@
+{"assessment_id":0,"description":"consistency 97.13% is below the threshold 98%","dimension":"consistency","failed_records":112,"metric":0.9713,"ndmo_control":"DQ.2.2","reported_to":["Business Data Steward","Business Data Executive"],"rule":"DQR-06","threshold":0.98}

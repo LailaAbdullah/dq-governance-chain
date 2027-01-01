@@ -1,0 +1,67 @@
+======================================================================
+NDMO-aligned data quality governance workflow on the centralized baseline
+======================================================================
+  PostgreSQL 19.0, database 'dq_baseline' (reset for this run)
+  Business Data Executive    database account dq_executive
+  Data Quality Analyst       database account dq_analyst
+  Business Data Steward      database account dq_steward
+  Compliance Officer         database account dq_compliance
+  Database administrator     lailaalmohaymid (superuser, role setup only)
+
+[1] Business Data Executive registers the dataset
+    ✔ dataset 'customers_v1' registered with hash 0xbc23a9850f2248e9...
+
+[2] Data Quality Analyst submits the assessment (DQ.2.1)
+    ✔ assessment #0: score 97/100, report hash 0x12f5a212a8e7b3a8...
+
+[3] Data Quality Analyst raises one issue per finding (DQ.2.2): 4 findings
+    ✔ issue #0: uniqueness 98.04% is below the threshold 100%
+    ✔ issue #1: timeliness 89.80% is below the threshold 95%
+    ✔ issue #2: accuracy 97.82% is below the threshold 98%
+    ✔ issue #3: consistency 97.13% is below the threshold 98%
+
+    Rule check R2 - try to approve while issues are open:
+    ✖ Business Data Executive approves -> rejected: 'open issues'
+
+[4] Business Data Steward resolves each issue with a DQ.2.3 remediation record
+    ✔ issue #0 resolved: De-duplicate on customer_id and add a unique constraint
+    ✔ issue #1 resolved: Restart the update job and refresh stale records
+    ✔ issue #2 resolved: Correct values from the trusted reference source
+    ✔ issue #3 resolved: Nightly synchronization with the billing system
+
+[5] Approval by the Business Data Executive and the Business Data Steward
+    Rule check R1 - parties that must not approve:
+    ✖ Compliance Officer approves -> rejected: 'account does not hold the required role'
+    ✖ Data Quality Analyst approves -> rejected: 'account does not hold the required role'
+    ✔ Business Data Executive approved
+    Rule check R3 - the same approver cannot approve twice:
+    ✖ Business Data Executive approves again -> rejected: 'account already approved'
+    ✔ Business Data Steward approved
+
+[6] Assessment #0 approved and final: True
+
+    Rule check R4 - an actor tries to change a stored record directly:
+    ✖ Data Quality Analyst changes the score -> rejected: 'permission denied for table assessments'
+    ✖ Business Data Executive deletes the audit log -> rejected: 'permission denied for table audit_log'
+
+[7] Compliance Officer verifies the report (DG.5)
+    ✔ original report   0x12f5a212a8e7b3a8...  stored match: True
+    ✖ tampered report   0xd8319bd292bf57d9...  stored match: False  -> TAMPERING DETECTED (score changed 97 -> 99, findings removed)
+
+Audit trail (rows read from audit_log)
+    log  row added                 same as event        actor
+      5  INSERT datasets           DatasetRegistered    Business Data Executive
+      6  INSERT assessments        AssessmentSubmitted  Data Quality Analyst
+      7  INSERT issues             IssueRaised          Data Quality Analyst
+      8  INSERT issues             IssueRaised          Data Quality Analyst
+      9  INSERT issues             IssueRaised          Data Quality Analyst
+     10  INSERT issues             IssueRaised          Data Quality Analyst
+     11  INSERT issue_resolutions  IssueResolved        Business Data Steward
+     12  INSERT issue_resolutions  IssueResolved        Business Data Steward
+     13  INSERT issue_resolutions  IssueResolved        Business Data Steward
+     14  INSERT issue_resolutions  IssueResolved        Business Data Steward
+     15  INSERT approvals          AssessmentApproved   Business Data Executive
+     16  INSERT approvals          AssessmentApproved   Business Data Steward
+  (the final status is derived from the two approval rows, see view dq.assessment_status)
+
+14 database calls, average latency 0.24 ms

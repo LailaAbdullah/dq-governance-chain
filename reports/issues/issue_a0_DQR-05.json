@@ -1,0 +1,1 @@
+{"assessment_id":0,"description":"accuracy 97.82% is below the threshold 98%","dimension":"accuracy","failed_records":87,"metric":0.9782,"ndmo_control":"DQ.2.2","reported_to":["Business Data Steward","Business Data Executive"],"rule":"DQR-05","threshold":0.98}

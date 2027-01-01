@@ -1,0 +1,12 @@
+Dataset: customers_v1.csv (2040 records)
+Dimension         Score  Threshold  Status
+completeness     99.39%        98%  OK
+uniqueness       98.04%       100%  FINDING
+timeliness       89.80%        95%  FINDING
+validity         98.65%        98%  OK
+accuracy         97.82%        98%  FINDING
+consistency      97.13%        98%  FINDING
+Overall score: 97/100  |  findings: 4
+Report saved:   /home/claude/dq-governance-chain/reports/customers_v1_assessment.json
+dataset_sha256: 0xbc23a9850f2248e92147f0a63511b7ca27d5564d3b09001384b5b453997e4592
+report_sha256:  0xfec48ae52e836ff58956150bf71945b30bfd45b623b9e0d1f8e765ebfb0ab04e

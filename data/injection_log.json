@@ -1,0 +1,26 @@
+{
+  "seed": 42,
+  "customers": 2000,
+  "rows_in_dataset": 2040,
+  "reference_date": "2026-12-01",
+  "error_rates": {
+    "missing_email": 0.05,
+    "duplicate_rows": 0.02,
+    "stale_last_updated": 0.1,
+    "invalid_values": 0.04,
+    "inaccurate_age": 0.03,
+    "inconsistent_phone": 0.03
+  },
+  "injected": {
+    "missing_email": 100,
+    "stale_last_updated": 200,
+    "invalid_values": {
+      "email": 27,
+      "age": 27,
+      "phone": 26
+    },
+    "inaccurate_age": 60,
+    "inconsistent_phone": 60,
+    "duplicate_rows": 40
+  }
+}

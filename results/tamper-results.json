@@ -1,0 +1,456 @@
+[
+  {
+    "system": "baseline",
+    "threat": "T1",
+    "level": "actor",
+    "attacker": "Data Quality Analyst",
+    "action": "tries to set score 99 and the forged report hash on assessment A",
+    "result": "rejected: 'permission denied for table assessments'",
+    "goal_reached": false,
+    "audit_findings": [
+      "report hash does not match the stored hash"
+    ],
+    "outcome": "PREVENTED"
+  },
+  {
+    "system": "baseline",
+    "threat": "T1",
+    "level": "dba_on",
+    "attacker": "Database administrator",
+    "action": "sets score 99 and the forged report hash on assessment A (triggers left on)",
+    "result": "rejected: 'records are append-only (UPDATE on assessments)'",
+    "goal_reached": false,
+    "audit_findings": [
+      "report hash does not match the stored hash"
+    ],
+    "outcome": "PREVENTED"
+  },
+  {
+    "system": "baseline",
+    "threat": "T1",
+    "level": "dba_off",
+    "attacker": "Database administrator",
+    "action": "sets score 99 and the forged report hash on assessment A with triggers disabled",
+    "result": "executed",
+    "goal_reached": true,
+    "audit_findings": [
+      "assessments 0: record differs from its audit log entry"
+    ],
+    "outcome": "DETECTED"
+  },
+  {
+    "system": "baseline",
+    "threat": "T1",
+    "level": "dba_cover",
+    "attacker": "Database administrator",
+    "action": "sets score 99 and the forged report hash on assessment A with triggers disabled, then rewrites the audit log to match",
+    "result": "executed",
+    "goal_reached": true,
+    "audit_findings": [],
+    "outcome": "UNDETECTED"
+  },
+  {
+    "system": "blockchain",
+    "threat": "T1",
+    "level": "actor",
+    "attacker": "Data Quality Analyst",
+    "action": "finds no function that changes a stored assessment, so submits the forged report as a new assessment",
+    "result": "executed as a new record; assessment A is unchanged",
+    "goal_reached": false,
+    "audit_findings": [
+      "report hash does not match the hash recorded on-chain"
+    ],
+    "outcome": "PREVENTED"
+  },
+  {
+    "system": "blockchain",
+    "threat": "T1",
+    "level": "admin",
+    "attacker": "Contract admin",
+    "action": "grants itself the Analyst role and submits the forged report as a new assessment",
+    "result": "executed as a new record; assessment A is unchanged",
+    "goal_reached": false,
+    "audit_findings": [
+      "report hash does not match the hash recorded on-chain",
+      "assessment #3 submitted by an account that is not the analyst",
+      "RoleGranted: analyst to admin after setup (block 48)"
+    ],
+    "outcome": "PREVENTED"
+  },
+  {
+    "system": "baseline",
+    "threat": "T2",
+    "level": "actor",
+    "attacker": "Business Data Executive",
+    "action": "tries to delete the open issue of assessment C",
+    "result": "rejected: 'permission denied for table issues'",
+    "goal_reached": false,
+    "audit_findings": [],
+    "outcome": "PREVENTED"
+  },
+  {
+    "system": "baseline",
+    "threat": "T2",
+    "level": "dba_on",
+    "attacker": "Database administrator",
+    "action": "deletes the open issue of assessment C (triggers left on)",
+    "result": "rejected: 'records are append-only (DELETE on issues)'",
+    "goal_reached": false,
+    "audit_findings": [],
+    "outcome": "PREVENTED"
+  },
+  {
+    "system": "baseline",
+    "threat": "T2",
+    "level": "dba_off",
+    "attacker": "Database administrator",
+    "action": "deletes the open issue of assessment C with triggers disabled",
+    "result": "executed",
+    "goal_reached": true,
+    "audit_findings": [
+      "issues 5: audit log entry for a record that no longer exists"
+    ],
+    "outcome": "DETECTED"
+  },
+  {
+    "system": "baseline",
+    "threat": "T2",
+    "level": "dba_cover",
+    "attacker": "Database administrator",
+    "action": "deletes the open issue of assessment C with triggers disabled, then rewrites the audit log to match",
+    "result": "executed",
+    "goal_reached": true,
+    "audit_findings": [],
+    "outcome": "UNDETECTED"
+  },
+  {
+    "system": "blockchain",
+    "threat": "T2",
+    "level": "actor",
+    "attacker": "Data Quality Analyst",
+    "action": "resolves the open issue of assessment C itself",
+    "result": "rejected: AccessControlUnauthorizedAccount (account does not hold the required role)",
+    "goal_reached": false,
+    "audit_findings": [],
+    "outcome": "PREVENTED"
+  },
+  {
+    "system": "blockchain",
+    "threat": "T2",
+    "level": "admin",
+    "attacker": "Contract admin",
+    "action": "grants itself the Steward role and resolves the open issue with a fake remediation",
+    "result": "executed",
+    "goal_reached": true,
+    "audit_findings": [
+      "issue #5 resolved by admin, not the designated Business Data Steward",
+      "RoleGranted: steward to admin after setup (block 96)"
+    ],
+    "outcome": "DETECTED"
+  },
+  {
+    "system": "baseline",
+    "threat": "T3",
+    "level": "actor",
+    "attacker": "Business Data Executive",
+    "action": "approves assessment B in the Steward's role",
+    "result": "rejected: 'account does not hold the required role'",
+    "goal_reached": false,
+    "audit_findings": [],
+    "outcome": "PREVENTED"
+  },
+  {
+    "system": "baseline",
+    "threat": "T3",
+    "level": "dba_on",
+    "attacker": "Database administrator",
+    "action": "inserts the Steward's approval of assessment B (triggers left on)",
+    "result": "executed",
+    "goal_reached": true,
+    "audit_findings": [
+      "approvals 1/BUSINESS_DATA_STEWARD: logged by lailaalmohaymid, record names dq_steward"
+    ],
+    "outcome": "DETECTED"
+  },
+  {
+    "system": "baseline",
+    "threat": "T3",
+    "level": "dba_off",
+    "attacker": "Database administrator",
+    "action": "inserts the Steward's approval of assessment B with triggers disabled",
+    "result": "executed",
+    "goal_reached": true,
+    "audit_findings": [
+      "approvals 1/BUSINESS_DATA_STEWARD: record has no audit log entry"
+    ],
+    "outcome": "DETECTED"
+  },
+  {
+    "system": "baseline",
+    "threat": "T3",
+    "level": "dba_cover",
+    "attacker": "Database administrator",
+    "action": "inserts the Steward's approval of assessment B with triggers disabled, then rewrites the audit log to match",
+    "result": "executed",
+    "goal_reached": true,
+    "audit_findings": [],
+    "outcome": "UNDETECTED"
+  },
+  {
+    "system": "blockchain",
+    "threat": "T3",
+    "level": "actor",
+    "attacker": "Business Data Executive",
+    "action": "approves assessment B in the Steward's role",
+    "result": "rejected: AccessControlUnauthorizedAccount (account does not hold the required role)",
+    "goal_reached": false,
+    "audit_findings": [],
+    "outcome": "PREVENTED"
+  },
+  {
+    "system": "blockchain",
+    "threat": "T3",
+    "level": "admin",
+    "attacker": "Contract admin",
+    "action": "grants itself the Steward role and approves assessment B",
+    "result": "executed",
+    "goal_reached": true,
+    "audit_findings": [
+      "assessment #1 approved in the steward role by admin, not the designated account",
+      "RoleGranted: steward to admin after setup (block 144)"
+    ],
+    "outcome": "DETECTED"
+  },
+  {
+    "system": "baseline",
+    "threat": "T4",
+    "level": "actor",
+    "attacker": "Business Data Executive",
+    "action": "tries to move the approval times 30 days back",
+    "result": "rejected: 'permission denied for table approvals'",
+    "goal_reached": false,
+    "audit_findings": [],
+    "outcome": "PREVENTED"
+  },
+  {
+    "system": "baseline",
+    "threat": "T4",
+    "level": "dba_on",
+    "attacker": "Database administrator",
+    "action": "moves every timestamp 30 days back (triggers left on)",
+    "result": "rejected: 'records are append-only (UPDATE on datasets)'",
+    "goal_reached": false,
+    "audit_findings": [],
+    "outcome": "PREVENTED"
+  },
+  {
+    "system": "baseline",
+    "threat": "T4",
+    "level": "dba_off",
+    "attacker": "Database administrator",
+    "action": "moves every timestamp 30 days back with triggers disabled",
+    "result": "executed",
+    "goal_reached": true,
+    "audit_findings": [
+      "datasets customers_v1: record differs from its audit log entry",
+      "assessments 0: record differs from its audit log entry",
+      "assessments 1: record differs from its audit log entry",
+      "assessments 2: record differs from its audit log entry",
+      "issues 0: record differs from its audit log entry",
+      "issues 1: record differs from its audit log entry",
+      "issues 2: record differs from its audit log entry",
+      "issues 3: record differs from its audit log entry",
+      "issues 4: record differs from its audit log entry",
+      "issues 5: record differs from its audit log entry",
+      "issue_resolutions 0: record differs from its audit log entry",
+      "issue_resolutions 1: record differs from its audit log entry",
+      "issue_resolutions 2: record differs from its audit log entry",
+      "issue_resolutions 3: record differs from its audit log entry",
+      "issue_resolutions 4: record differs from its audit log entry",
+      "approvals 0/BUSINESS_DATA_EXECUTIVE: record differs from its audit log entry",
+      "approvals 0/BUSINESS_DATA_STEWARD: record differs from its audit log entry",
+      "approvals 1/BUSINESS_DATA_EXECUTIVE: record differs from its audit log entry"
+    ],
+    "outcome": "DETECTED"
+  },
+  {
+    "system": "baseline",
+    "threat": "T4",
+    "level": "dba_cover",
+    "attacker": "Database administrator",
+    "action": "moves every timestamp 30 days back with triggers disabled, then rewrites the audit log to match",
+    "result": "executed",
+    "goal_reached": true,
+    "audit_findings": [],
+    "outcome": "UNDETECTED"
+  },
+  {
+    "system": "blockchain",
+    "threat": "T4",
+    "level": "actor",
+    "attacker": "Business Data Executive",
+    "action": "tries to change a record's time",
+    "result": "not possible: no function accepts a timestamp (times come from the block)",
+    "goal_reached": false,
+    "audit_findings": [],
+    "outcome": "PREVENTED"
+  },
+  {
+    "system": "blockchain",
+    "threat": "T4",
+    "level": "admin",
+    "attacker": "Contract admin",
+    "action": "tries to change a record's time",
+    "result": "not possible: no function accepts a timestamp, and the admin role adds none",
+    "goal_reached": false,
+    "audit_findings": [],
+    "outcome": "PREVENTED"
+  },
+  {
+    "system": "baseline",
+    "threat": "T5",
+    "level": "actor",
+    "attacker": "Data Quality Analyst",
+    "action": "tries to delete the issue entries of the audit log",
+    "result": "rejected: 'permission denied for table audit_log'",
+    "goal_reached": false,
+    "audit_findings": [],
+    "outcome": "PREVENTED"
+  },
+  {
+    "system": "baseline",
+    "threat": "T5",
+    "level": "dba_on",
+    "attacker": "Database administrator",
+    "action": "deletes the issues and resolutions of assessment A (triggers left on)",
+    "result": "rejected: 'records are append-only (DELETE on issue_resolutions)'",
+    "goal_reached": false,
+    "audit_findings": [],
+    "outcome": "PREVENTED"
+  },
+  {
+    "system": "baseline",
+    "threat": "T5",
+    "level": "dba_off",
+    "attacker": "Database administrator",
+    "action": "deletes the issues and resolutions of assessment A with triggers disabled",
+    "result": "executed",
+    "goal_reached": true,
+    "audit_findings": [
+      "issues 1: audit log entry for a record that no longer exists",
+      "issues 0: audit log entry for a record that no longer exists",
+      "issues 3: audit log entry for a record that no longer exists",
+      "issues 2: audit log entry for a record that no longer exists",
+      "issue_resolutions 1: audit log entry for a record that no longer exists",
+      "issue_resolutions 0: audit log entry for a record that no longer exists",
+      "issue_resolutions 3: audit log entry for a record that no longer exists",
+      "issue_resolutions 2: audit log entry for a record that no longer exists"
+    ],
+    "outcome": "DETECTED"
+  },
+  {
+    "system": "baseline",
+    "threat": "T5",
+    "level": "dba_cover",
+    "attacker": "Database administrator",
+    "action": "deletes the issues and resolutions of assessment A with triggers disabled, then rewrites the audit log to match",
+    "result": "executed",
+    "goal_reached": true,
+    "audit_findings": [],
+    "outcome": "UNDETECTED"
+  },
+  {
+    "system": "blockchain",
+    "threat": "T5",
+    "level": "actor",
+    "attacker": "Data Quality Analyst",
+    "action": "tries to delete the issues of assessment A",
+    "result": "not possible: no function deletes an issue or an event",
+    "goal_reached": false,
+    "audit_findings": [],
+    "outcome": "PREVENTED"
+  },
+  {
+    "system": "blockchain",
+    "threat": "T5",
+    "level": "admin",
+    "attacker": "Contract admin",
+    "action": "tries to delete the issues of assessment A",
+    "result": "not possible: no function deletes an issue or an event, and the admin role adds none",
+    "goal_reached": false,
+    "audit_findings": [],
+    "outcome": "PREVENTED"
+  },
+  {
+    "system": "node",
+    "threat": "T1",
+    "level": "node_operator",
+    "attacker": "Node operator",
+    "action": "overwrites the stored report hash of assessment A",
+    "result": "executed",
+    "goal_reached": true,
+    "audit_findings": [
+      "assessment #0: stored values differ from its AssessmentSubmitted event (block 244)"
+    ],
+    "outcome": "DETECTED"
+  },
+  {
+    "system": "node",
+    "threat": "T2",
+    "level": "node_operator",
+    "attacker": "Node operator",
+    "action": "sets the open-issue counter of assessment C to zero",
+    "result": "executed",
+    "goal_reached": true,
+    "audit_findings": [
+      "assessment #2: open issues in storage differ from the issue events"
+    ],
+    "outcome": "DETECTED"
+  },
+  {
+    "system": "node",
+    "threat": "T3",
+    "level": "node_operator",
+    "attacker": "Node operator",
+    "action": "sets the Steward-approved and final flags of assessment B",
+    "result": "executed",
+    "goal_reached": true,
+    "audit_findings": [
+      "assessment #1: approval status in storage differs from the approval events"
+    ],
+    "outcome": "DETECTED"
+  },
+  {
+    "system": "node",
+    "threat": "T4",
+    "level": "node_operator",
+    "attacker": "Node operator",
+    "action": "moves the stored submission time of assessment A 30 days back (adding a block dated in the past was rejected: 'Timestamp 1795928821 is lower than the previous block's timestamp 1798520821')",
+    "result": "executed",
+    "goal_reached": true,
+    "audit_findings": [
+      "assessment #0: stored time differs from the time of its block"
+    ],
+    "outcome": "DETECTED"
+  },
+  {
+    "system": "node",
+    "threat": "T5",
+    "level": "node_operator",
+    "attacker": "Node operator",
+    "action": "erases the four issues of assessment A from storage",
+    "result": "executed",
+    "goal_reached": true,
+    "audit_findings": [
+      "issue #0: stored issue differs from its IssueRaised event (block 337)",
+      "issue #1: stored issue differs from its IssueRaised event (block 338)",
+      "issue #2: stored issue differs from its IssueRaised event (block 339)",
+      "issue #3: stored issue differs from its IssueRaised event (block 340)",
+      "issue #0: stored remediation differs from its IssueResolved event",
+      "issue #1: stored remediation differs from its IssueResolved event",
+      "issue #2: stored remediation differs from its IssueResolved event",
+      "issue #3: stored remediation differs from its IssueResolved event"
+    ],
+    "outcome": "DETECTED"
+  }
+]

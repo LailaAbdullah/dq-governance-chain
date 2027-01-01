@@ -1,0 +1,1 @@
+{"assessment_id":0,"description":"timeliness 89.80% is below the threshold 95%","dimension":"timeliness","failed_records":208,"metric":0.898,"ndmo_control":"DQ.2.2","reported_to":["Business Data Steward","Business Data Executive"],"rule":"DQR-03","threshold":0.95}

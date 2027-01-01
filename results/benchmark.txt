@@ -1,0 +1,15 @@
+Experiment 2 - performance (100 runs per system, local Hardhat node with instant mining, PostgreSQL on the same machine)
+
+Operation              Blockchain mean      p95  Baseline mean      p95   Ratio   Gas (mean)
+Register dataset               4.80 ms  5.53 ms        0.07 ms  0.14 ms     70x       71,459
+Submit assessment              4.90 ms  5.54 ms        0.07 ms  0.13 ms     66x      105,688
+Raise issue                    4.92 ms  5.56 ms        0.07 ms  0.15 ms     69x      112,867
+Resolve issue                  4.82 ms  5.37 ms        0.07 ms  0.15 ms     70x       88,324
+First approval                 4.85 ms  5.42 ms        0.10 ms  0.19 ms     49x       61,417
+Final approval                 5.06 ms  5.54 ms        0.10 ms  0.17 ms     53x       79,863
+Verify report (read)           1.75 ms  2.01 ms        0.03 ms  0.05 ms     61x            -
+
+Full workflow (12 writes): blockchain 58.6 ms, baseline 0.9 ms, 1,123,188 gas
+Contract deployment: 1,390,003 gas (once); contract compiled with optimizer on, 200 runs
+Note: with instant mining the blockchain latency is a lower bound; a consortium network
+adds its block time (often 1-5 s) to every write. Reads are not transactions and stay fast.

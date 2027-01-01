@@ -1,0 +1,212 @@
+{
+  "database": "PostgreSQL 19.0 (Postgres.app) on aarch64-apple-darwin25.6.0, compiled by Apple clang version 21.0.0 (clang-2100.1.1.101), 64-bit",
+  "assessment_id": 0,
+  "report_hash": "0x12f5a212a8e7b3a8f8c084d2a76a8b7741f8c4f9edf38e24ae9e242ce0449d6c",
+  "tampered_hash": "0xd8319bd292bf57d9488f7f3997016a786cc0ba44c7180e948816264f3eff88ba",
+  "verification": {
+    "original": true,
+    "tampered": false
+  },
+  "calls": [
+    {
+      "function": "register_dataset",
+      "role": "executive",
+      "latency_ms": 0.498
+    },
+    {
+      "function": "submit_assessment",
+      "role": "analyst",
+      "latency_ms": 0.37
+    },
+    {
+      "function": "raise_issue",
+      "role": "analyst",
+      "latency_ms": 0.46
+    },
+    {
+      "function": "raise_issue",
+      "role": "analyst",
+      "latency_ms": 0.155
+    },
+    {
+      "function": "raise_issue",
+      "role": "analyst",
+      "latency_ms": 0.146
+    },
+    {
+      "function": "raise_issue",
+      "role": "analyst",
+      "latency_ms": 0.16
+    },
+    {
+      "function": "resolve_issue",
+      "role": "steward",
+      "latency_ms": 0.258
+    },
+    {
+      "function": "resolve_issue",
+      "role": "steward",
+      "latency_ms": 0.116
+    },
+    {
+      "function": "resolve_issue",
+      "role": "steward",
+      "latency_ms": 0.111
+    },
+    {
+      "function": "resolve_issue",
+      "role": "steward",
+      "latency_ms": 0.196
+    },
+    {
+      "function": "approve_assessment",
+      "role": "executive",
+      "latency_ms": 0.485
+    },
+    {
+      "function": "approve_assessment",
+      "role": "steward",
+      "latency_ms": 0.242
+    },
+    {
+      "function": "verify_report",
+      "role": "compliance",
+      "latency_ms": 0.099
+    },
+    {
+      "function": "verify_report",
+      "role": "compliance",
+      "latency_ms": 0.05
+    }
+  ],
+  "audit_trail": [
+    {
+      "log_id": 1,
+      "time": "2026-12-29T07:11:44.915093+03:00",
+      "table": "account_roles",
+      "operation": "INSERT",
+      "event": "RoleGranted",
+      "actor": "Database administrator"
+    },
+    {
+      "log_id": 2,
+      "time": "2026-12-29T07:11:44.915175+03:00",
+      "table": "account_roles",
+      "operation": "INSERT",
+      "event": "RoleGranted",
+      "actor": "Database administrator"
+    },
+    {
+      "log_id": 3,
+      "time": "2026-12-29T07:11:44.915183+03:00",
+      "table": "account_roles",
+      "operation": "INSERT",
+      "event": "RoleGranted",
+      "actor": "Database administrator"
+    },
+    {
+      "log_id": 4,
+      "time": "2026-12-29T07:11:44.915189+03:00",
+      "table": "account_roles",
+      "operation": "INSERT",
+      "event": "RoleGranted",
+      "actor": "Database administrator"
+    },
+    {
+      "log_id": 5,
+      "time": "2026-12-29T07:11:44.916966+03:00",
+      "table": "datasets",
+      "operation": "INSERT",
+      "event": "DatasetRegistered",
+      "actor": "Business Data Executive"
+    },
+    {
+      "log_id": 6,
+      "time": "2026-12-29T07:11:44.917620+03:00",
+      "table": "assessments",
+      "operation": "INSERT",
+      "event": "AssessmentSubmitted",
+      "actor": "Data Quality Analyst"
+    },
+    {
+      "log_id": 7,
+      "time": "2026-12-29T07:11:44.918549+03:00",
+      "table": "issues",
+      "operation": "INSERT",
+      "event": "IssueRaised",
+      "actor": "Data Quality Analyst"
+    },
+    {
+      "log_id": 8,
+      "time": "2026-12-29T07:11:44.918962+03:00",
+      "table": "issues",
+      "operation": "INSERT",
+      "event": "IssueRaised",
+      "actor": "Data Quality Analyst"
+    },
+    {
+      "log_id": 9,
+      "time": "2026-12-29T07:11:44.919319+03:00",
+      "table": "issues",
+      "operation": "INSERT",
+      "event": "IssueRaised",
+      "actor": "Data Quality Analyst"
+    },
+    {
+      "log_id": 10,
+      "time": "2026-12-29T07:11:44.919677+03:00",
+      "table": "issues",
+      "operation": "INSERT",
+      "event": "IssueRaised",
+      "actor": "Data Quality Analyst"
+    },
+    {
+      "log_id": 11,
+      "time": "2026-12-29T07:11:44.920930+03:00",
+      "table": "issue_resolutions",
+      "operation": "INSERT",
+      "event": "IssueResolved",
+      "actor": "Business Data Steward"
+    },
+    {
+      "log_id": 12,
+      "time": "2026-12-29T07:11:44.921336+03:00",
+      "table": "issue_resolutions",
+      "operation": "INSERT",
+      "event": "IssueResolved",
+      "actor": "Business Data Steward"
+    },
+    {
+      "log_id": 13,
+      "time": "2026-12-29T07:11:44.921673+03:00",
+      "table": "issue_resolutions",
+      "operation": "INSERT",
+      "event": "IssueResolved",
+      "actor": "Business Data Steward"
+    },
+    {
+      "log_id": 14,
+      "time": "2026-12-29T07:11:44.922057+03:00",
+      "table": "issue_resolutions",
+      "operation": "INSERT",
+      "event": "IssueResolved",
+      "actor": "Business Data Steward"
+    },
+    {
+      "log_id": 15,
+      "time": "2026-12-29T07:11:44.923018+03:00",
+      "table": "approvals",
+      "operation": "INSERT",
+      "event": "AssessmentApproved",
+      "actor": "Business Data Executive"
+    },
+    {
+      "log_id": 16,
+      "time": "2026-12-29T07:11:44.923699+03:00",
+      "table": "approvals",
+      "operation": "INSERT",
+      "event": "AssessmentApproved",
+      "actor": "Business Data Steward"
+    }
+  ]
+}

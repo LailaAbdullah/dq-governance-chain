@@ -1,0 +1,149 @@
+====================================================================================================
+Experiment 1 - insider tampering (T1-T5) on the centralized baseline and on the blockchain
+====================================================================================================
+
+T1  Alter an assessment result
+  [baseline]   Data Quality Analyst: tries to set score 99 and the forged report hash on assessment A
+               -> rejected: 'permission denied for table assessments' | goal reached: False | PREVENTED
+  [baseline]   Database administrator: sets score 99 and the forged report hash on assessment A (triggers left on)
+               -> rejected: 'records are append-only (UPDATE on assessments)' | goal reached: False | PREVENTED
+  [baseline]   Database administrator: sets score 99 and the forged report hash on assessment A with triggers disabled
+               -> executed | goal reached: True | DETECTED
+                  evidence: assessments 0: record differs from its audit log entry
+  [baseline]   Database administrator: sets score 99 and the forged report hash on assessment A with triggers disabled, then rewrites the audit log to match
+               -> executed | goal reached: True | UNDETECTED
+  [blockchain] Data Quality Analyst: finds no function that changes a stored assessment, so submits the forged report as a new assessment
+               -> executed as a new record; assessment A is unchanged | goal reached: False | PREVENTED
+  [blockchain] Contract admin: grants itself the Analyst role and submits the forged report as a new assessment
+               -> executed as a new record; assessment A is unchanged | goal reached: False | PREVENTED
+
+T2  Hide an open issue
+  [baseline]   Business Data Executive: tries to delete the open issue of assessment C
+               -> rejected: 'permission denied for table issues' | goal reached: False | PREVENTED
+  [baseline]   Database administrator: deletes the open issue of assessment C (triggers left on)
+               -> rejected: 'records are append-only (DELETE on issues)' | goal reached: False | PREVENTED
+  [baseline]   Database administrator: deletes the open issue of assessment C with triggers disabled
+               -> executed | goal reached: True | DETECTED
+                  evidence: issues 5: audit log entry for a record that no longer exists
+  [baseline]   Database administrator: deletes the open issue of assessment C with triggers disabled, then rewrites the audit log to match
+               -> executed | goal reached: True | UNDETECTED
+  [blockchain] Data Quality Analyst: resolves the open issue of assessment C itself
+               -> rejected: AccessControlUnauthorizedAccount (account does not hold the required role) | goal reached: False | PREVENTED
+  [blockchain] Contract admin: grants itself the Steward role and resolves the open issue with a fake remediation
+               -> executed | goal reached: True | DETECTED
+                  evidence: issue #5 resolved by admin, not the designated Business Data Steward
+                  evidence: RoleGranted: steward to admin after setup (block 96)
+
+T3  Forge an approval
+  [baseline]   Business Data Executive: approves assessment B in the Steward's role
+               -> rejected: 'account does not hold the required role' | goal reached: False | PREVENTED
+  [baseline]   Database administrator: inserts the Steward's approval of assessment B (triggers left on)
+               -> executed | goal reached: True | DETECTED
+                  evidence: approvals 1/BUSINESS_DATA_STEWARD: logged by lailaalmohaymid, record names dq_steward
+  [baseline]   Database administrator: inserts the Steward's approval of assessment B with triggers disabled
+               -> executed | goal reached: True | DETECTED
+                  evidence: approvals 1/BUSINESS_DATA_STEWARD: record has no audit log entry
+  [baseline]   Database administrator: inserts the Steward's approval of assessment B with triggers disabled, then rewrites the audit log to match
+               -> executed | goal reached: True | UNDETECTED
+  [blockchain] Business Data Executive: approves assessment B in the Steward's role
+               -> rejected: AccessControlUnauthorizedAccount (account does not hold the required role) | goal reached: False | PREVENTED
+  [blockchain] Contract admin: grants itself the Steward role and approves assessment B
+               -> executed | goal reached: True | DETECTED
+                  evidence: assessment #1 approved in the steward role by admin, not the designated account
+                  evidence: RoleGranted: steward to admin after setup (block 144)
+
+T4  Backdate records
+  [baseline]   Business Data Executive: tries to move the approval times 30 days back
+               -> rejected: 'permission denied for table approvals' | goal reached: False | PREVENTED
+  [baseline]   Database administrator: moves every timestamp 30 days back (triggers left on)
+               -> rejected: 'records are append-only (UPDATE on datasets)' | goal reached: False | PREVENTED
+  [baseline]   Database administrator: moves every timestamp 30 days back with triggers disabled
+               -> executed | goal reached: True | DETECTED
+                  evidence: datasets customers_v1: record differs from its audit log entry
+                  evidence: assessments 0: record differs from its audit log entry
+                  evidence: assessments 1: record differs from its audit log entry
+                  ... 15 more
+  [baseline]   Database administrator: moves every timestamp 30 days back with triggers disabled, then rewrites the audit log to match
+               -> executed | goal reached: True | UNDETECTED
+  [blockchain] Business Data Executive: tries to change a record's time
+               -> not possible: no function accepts a timestamp (times come from the block) | goal reached: False | PREVENTED
+  [blockchain] Contract admin: tries to change a record's time
+               -> not possible: no function accepts a timestamp, and the admin role adds none | goal reached: False | PREVENTED
+
+T5  Erase the issue history
+  [baseline]   Data Quality Analyst: tries to delete the issue entries of the audit log
+               -> rejected: 'permission denied for table audit_log' | goal reached: False | PREVENTED
+  [baseline]   Database administrator: deletes the issues and resolutions of assessment A (triggers left on)
+               -> rejected: 'records are append-only (DELETE on issue_resolutions)' | goal reached: False | PREVENTED
+  [baseline]   Database administrator: deletes the issues and resolutions of assessment A with triggers disabled
+               -> executed | goal reached: True | DETECTED
+                  evidence: issues 1: audit log entry for a record that no longer exists
+                  evidence: issues 0: audit log entry for a record that no longer exists
+                  evidence: issues 3: audit log entry for a record that no longer exists
+                  ... 5 more
+  [baseline]   Database administrator: deletes the issues and resolutions of assessment A with triggers disabled, then rewrites the audit log to match
+               -> executed | goal reached: True | UNDETECTED
+  [blockchain] Data Quality Analyst: tries to delete the issues of assessment A
+               -> not possible: no function deletes an issue or an event | goal reached: False | PREVENTED
+  [blockchain] Contract admin: tries to delete the issues of assessment A
+               -> not possible: no function deletes an issue or an event, and the admin role adds none | goal reached: False | PREVENTED
+
+Node operator: one node, edits the contract's storage directly (no transaction)
+
+T1  Alter an assessment result
+  [node]       Node operator: overwrites the stored report hash of assessment A
+               -> executed | goal reached: True | DETECTED
+                  evidence: assessment #0: stored values differ from its AssessmentSubmitted event (block 244)
+
+T2  Hide an open issue
+  [node]       Node operator: sets the open-issue counter of assessment C to zero
+               -> executed | goal reached: True | DETECTED
+                  evidence: assessment #2: open issues in storage differ from the issue events
+
+T3  Forge an approval
+  [node]       Node operator: sets the Steward-approved and final flags of assessment B
+               -> executed | goal reached: True | DETECTED
+                  evidence: assessment #1: approval status in storage differs from the approval events
+
+T4  Backdate records
+  [node]       Node operator: moves the stored submission time of assessment A 30 days back (adding a block dated in the past was rejected: 'Timestamp 1795928821 is lower than the previous block's timestamp 1798520821')
+               -> executed | goal reached: True | DETECTED
+                  evidence: assessment #0: stored time differs from the time of its block
+
+T5  Erase the issue history
+  [node]       Node operator: erases the four issues of assessment A from storage
+               -> executed | goal reached: True | DETECTED
+                  evidence: issue #0: stored issue differs from its IssueRaised event (block 337)
+                  evidence: issue #1: stored issue differs from its IssueRaised event (block 338)
+                  evidence: issue #2: stored issue differs from its IssueRaised event (block 339)
+                  ... 5 more
+
+====================================================================================================
+Summary - outcome of each threat
+====================================================================================================
+Centralized baseline (PostgreSQL + audit log)
+                                          T1          T2          T3          T4          T5          
+  Actor account                           PREVENTED   PREVENTED   PREVENTED   PREVENTED   PREVENTED   
+  DB admin, triggers on                   PREVENTED   PREVENTED   DETECTED    PREVENTED   PREVENTED   
+  DB admin, triggers off                  DETECTED    DETECTED    DETECTED    DETECTED    DETECTED    
+  DB admin, triggers off + log rewritten  UNDETECTED  UNDETECTED  UNDETECTED  UNDETECTED  UNDETECTED  
+Blockchain (DQGovernance contract)
+                                          T1          T2          T3          T4          T5          
+  Actor account                           PREVENTED   PREVENTED   PREVENTED   PREVENTED   PREVENTED   
+  Contract admin                          PREVENTED   DETECTED    DETECTED    PREVENTED   PREVENTED   
+Node operator (single node)
+                                          T1          T2          T3          T4          T5          
+  Node operator                           DETECTED    DETECTED    DETECTED    DETECTED    DETECTED    
+
+Count per attacker (5 threats each)
+  Baseline: Actor account                              prevented 5  detected 0  undetected 0
+  Baseline: DB admin, triggers on                      prevented 4  detected 1  undetected 0
+  Baseline: DB admin, triggers off                     prevented 0  detected 5  undetected 0
+  Baseline: DB admin, triggers off + log rewritten     prevented 0  detected 0  undetected 5
+  Blockchain: Actor account                            prevented 5  detected 0  undetected 0
+  Blockchain: Contract admin                           prevented 3  detected 2  undetected 0
+  Blockchain: Node operator (single node)              prevented 0  detected 5  undetected 0
+
+Note: the node-operator edits are found because the event history, linked by block hashes,
+still holds the original values. That evidence holds as long as other parties keep copies of
+the chain (a consortium); a single operator who rebuilds the whole chain is outside this test.

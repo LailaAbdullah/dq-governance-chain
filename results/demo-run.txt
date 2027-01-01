@@ -1,0 +1,60 @@
+======================================================================
+NDMO-aligned data quality governance workflow on the blockchain
+======================================================================
+  Admin (role setup only)    0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+  Business Data Executive    0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+  Data Quality Analyst       0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC
+  Business Data Steward      0x90F79bf6EB2c4f870365E785982E1f101E93b906
+  Compliance Officer         0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65
+
+[1] Business Data Executive registers the dataset
+    ✔ dataset 'customers_v1' registered with hash 0xbc23a9850f2248e9...
+
+[2] Data Quality Analyst submits the assessment (DQ.2.1)
+    ✔ assessment #0: score 97/100, report hash 0x12f5a212a8e7b3a8...
+
+[3] Data Quality Analyst raises one issue per finding (DQ.2.2): 4 findings
+    ✔ issue #0: uniqueness 98.04% is below the threshold 100%
+    ✔ issue #1: timeliness 89.80% is below the threshold 95%
+    ✔ issue #2: accuracy 97.82% is below the threshold 98%
+    ✔ issue #3: consistency 97.13% is below the threshold 98%
+
+    Rule check R2 - try to approve while issues are open:
+    ✖ Business Data Executive approves -> rejected: 'open issues'
+
+[4] Business Data Steward resolves each issue with a DQ.2.3 remediation record
+    ✔ issue #0 resolved: De-duplicate on customer_id and add a unique constraint
+    ✔ issue #1 resolved: Restart the update job and refresh stale records
+    ✔ issue #2 resolved: Correct values from the trusted reference source
+    ✔ issue #3 resolved: Nightly synchronization with the billing system
+
+[5] Approval by the Business Data Executive and the Business Data Steward
+    Rule check R1 - parties that must not approve:
+    ✖ Compliance Officer approves -> rejected: AccessControlUnauthorizedAccount (account does not hold the required role)
+    ✖ Data Quality Analyst approves -> rejected: AccessControlUnauthorizedAccount (account does not hold the required role)
+    ✔ Business Data Executive approved
+    Rule check R3 - the same approver cannot approve twice:
+    ✖ Business Data Executive approves again -> rejected: 'account already approved'
+    ✔ Business Data Steward approved
+
+[6] Assessment #0 approved and final: True
+
+[7] Compliance Officer verifies the report (DG.5)
+    ✔ original report   0x12f5a212a8e7b3a8...  on-chain match: True
+    ✖ tampered report   0xd8319bd292bf57d9...  on-chain match: False  -> TAMPERING DETECTED (score changed 97 -> 99, findings removed)
+
+Audit trail (events read from the blockchain)
+  block  event                  actor
+      6  DatasetRegistered      Business Data Executive
+      7  AssessmentSubmitted    Data Quality Analyst
+      8  IssueRaised            Data Quality Analyst
+      9  IssueRaised            Data Quality Analyst
+     10  IssueRaised            Data Quality Analyst
+     11  IssueRaised            Data Quality Analyst
+     12  IssueResolved          Business Data Steward
+     13  IssueResolved          Business Data Steward
+     14  IssueResolved          Business Data Steward
+     15  IssueResolved          Business Data Steward
+     16  AssessmentApproved     Business Data Executive
+     17  AssessmentApproved     Business Data Steward
+     17  AssessmentFinalized    Contract (both approvals recorded)
